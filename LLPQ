@@ -1,0 +1,118 @@
+public class LLPQ {
+	//to use LinkedList structure
+	private class Node{
+		char data;//element value
+		int priority;//priority value
+		Node next; //.next
+		//constructor
+		public Node(char c,int p) {
+			data=c;
+			priority=p;
+			next=null;
+		}
+	}
+	private Node head;
+	private int size;
+	public LLPQ() {
+		//initialize
+		head=null;
+		size=0;
+	}
+	//to add node
+	public void insert(char added,int prior) {
+		Node newest=new Node(added,prior);
+		//empty queue
+		if(head==null||prior<head.priority) {
+			newest.next=head;
+			head=newest;
+		}
+		//if not empty find correct place to insert node
+		else {
+			Node current=head;
+			while(current.next!=null&&current.next.priority<=prior) {
+				current=current.next;
+			}
+			newest.next=current.next;
+			current.next=newest;
+		}
+		size++;
+	}
+	//to delete node
+	public char removeMin() {
+		//empty queue
+		if(head==null) {
+			return '\0';
+		}
+		//if not empty delete head that contains minimum priority
+		char d=head.data;
+		head=head.next;
+		size--;
+		return d;
+	}
+	//to get minimum priority
+	public char min() {//Time complexity: O(1)
+		if(size==0) {
+			return '\0';
+		}
+		return head.data;
+	}
+	//to get size
+	public int size() {//Time complexity: O(1)
+		return size;
+	}
+	public void printQueue() {//to display Priority Queue
+        Node current = head;
+        System.out.print("Head-> ");
+        while (current != null) {
+            System.out.print("(" + current.data + "," + current.priority + ")-> ");
+            current = current.next;
+        }
+        System.out.println("NULL");
+    }
+    public static void main(String[] args) {
+        // Create the Priority Queue
+        LLPQ pq = new LLPQ();
+
+        System.out.println("Building Priority Queue...");
+        // Inserting elements.         
+        System.out.println("Inserting (C, 4)");
+        pq.insert('C', 4);
+        
+        System.out.println("Inserting (A, 1)");
+        pq.insert('A', 1);
+        
+        System.out.println("Inserting (E, 5)");
+        pq.insert('E', 5);
+        
+        System.out.println("Inserting (G, 2)");
+        pq.insert('G', 2);
+        
+        System.out.println("Inserting (U, 3)");
+        pq.insert('U', 3);
+
+        System.out.println("\n--- Testing Methods ---");
+
+        // 1. Test printQueue()
+        // Expected: Head-> (A,1)-> (G,2)-> (U,3)-> (C,4)-> (E,5)-> NULL
+        System.out.println("1. Current Queue (Should be sorted by priority):");
+        pq.printQueue();
+
+        // 2. Test size()
+        System.out.println("Current Size: " + pq.size());
+
+        // 3. Test min()
+        System.out.println("Min Value: " + pq.min());
+
+        // 4. Test removeMin()
+        System.out.println("Removing Min...");
+        char removed = pq.removeMin();
+        System.out.println("Removed Data: " + removed);
+
+        // 5. Verify state after removal
+        System.out.println("Queue after removal:");
+        pq.printQueue();
+        System.out.println("   New Size: " + pq.size());
+        System.out.println("   New Min: " + pq.min());
+    }
+
+}
